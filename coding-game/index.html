@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeQuest - The Coding Challenge Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="particles"></div>
+
+    <!-- Main Menu -->
+    <div id="menu-screen" class="screen active">
+      <div class="logo-container">
+        <h1 class="logo">&lt;CodeQuest/&gt;</h1>
+        <p class="tagline">Master Code Through Play</p>
+      </div>
+      <div class="stats-bar">
+        <div class="stat">
+          <span class="stat-icon">&#9733;</span>
+          <span id="total-score">0</span> XP
+        </div>
+        <div class="stat">
+          <span class="stat-icon">&#9889;</span>
+          Level <span id="player-level">1</span>
+        </div>
+        <div class="stat">
+          <span class="stat-icon">&#128293;</span>
+          <span id="best-streak">0</span> Best Streak
+        </div>
+      </div>
+      <div class="mode-select">
+        <button class="mode-btn output-btn" onclick="Game.startMode('output')">
+          <span class="mode-icon">&#128187;</span>
+          <span class="mode-title">Output Oracle</span>
+          <span class="mode-desc">Predict what the code prints</span>
+        </button>
+        <button class="mode-btn debug-btn" onclick="Game.startMode('debug')">
+          <span class="mode-icon">&#128027;</span>
+          <span class="mode-title">Bug Hunter</span>
+          <span class="mode-desc">Find the bug in the code</span>
+        </button>
+        <button class="mode-btn fill-btn" onclick="Game.startMode('fill')">
+          <span class="mode-icon">&#9999;&#65039;</span>
+          <span class="mode-title">Code Complete</span>
+          <span class="mode-desc">Fill in the missing code</span>
+        </button>
+        <button class="mode-btn mixed-btn" onclick="Game.startMode('mixed')">
+          <span class="mode-icon">&#127922;</span>
+          <span class="mode-title">Random Quest</span>
+          <span class="mode-desc">All challenge types mixed</span>
+        </button>
+      </div>
+      <div class="lang-select">
+        <span>Language:</span>
+        <button class="lang-btn active" data-lang="python" onclick="Game.setLanguage('python')">Python</button>
+        <button class="lang-btn" data-lang="javascript" onclick="Game.setLanguage('javascript')">JavaScript</button>
+      </div>
+      <div class="difficulty-select">
+        <span>Difficulty:</span>
+        <button class="diff-btn active" data-diff="beginner" onclick="Game.setDifficulty('beginner')">Beginner</button>
+        <button class="diff-btn" data-diff="intermediate" onclick="Game.setDifficulty('intermediate')">Intermediate</button>
+        <button class="diff-btn" data-diff="advanced" onclick="Game.setDifficulty('advanced')">Advanced</button>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+      <div class="game-header">
+        <button class="back-btn" onclick="Game.goHome()">&#8592; Home</button>
+        <div class="game-stats">
+          <span class="game-stat" id="game-score">XP: 0</span>
+          <span class="game-stat" id="game-question-num">Q: 1/10</span>
+          <span class="game-stat streak-display" id="game-streak">&#128293; 0</span>
+        </div>
+        <div class="timer-bar">
+          <div class="timer-fill" id="timer-fill"></div>
+        </div>
+      </div>
+
+      <div id="question-container" class="question-container hidden">
+        <div class="question-top-row">
+          <div class="question-badge" id="question-badge">OUTPUT</div>
+          <div class="lang-badge" id="lang-badge">Python</div>
+        </div>
+        <div class="question-prompt" id="question-prompt"></div>
+        <div class="code-block" id="code-block">
+          <div class="code-header">
+            <span class="code-dot red"></span>
+            <span class="code-dot yellow"></span>
+            <span class="code-dot green"></span>
+            <span class="code-filename" id="code-filename">script.py</span>
+          </div>
+          <pre class="code-content" id="code-content"></pre>
+        </div>
+        <div class="answers-grid" id="answers-grid"></div>
+      </div>
+
+      <!-- Feedback overlay -->
+      <div id="feedback" class="feedback hidden">
+        <div class="feedback-icon" id="feedback-icon"></div>
+        <div class="feedback-text" id="feedback-text"></div>
+        <div class="feedback-explanation" id="feedback-explanation"></div>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen" class="screen">
+      <div class="results-card">
+        <h2 class="results-title" id="results-title">Quest Complete!</h2>
+        <div class="results-grade" id="results-grade"></div>
+        <div class="results-stats">
+          <div class="result-stat">
+            <span class="result-label">XP Earned</span>
+            <span class="result-value" id="result-score">0</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-label">Correct</span>
+            <span class="result-value" id="result-correct">0/10</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-label">Best Streak</span>
+            <span class="result-value" id="result-streak">0</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-label">Avg Time</span>
+            <span class="result-value" id="result-time">0s</span>
+          </div>
+        </div>
+        <div class="results-review" id="results-review"></div>
+        <div class="results-actions">
+          <button class="action-btn primary" onclick="Game.playAgain()">Play Again</button>
+          <button class="action-btn" onclick="Game.goHome()">Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
