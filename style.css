@@ -167,6 +167,8 @@ body {
 .math-btn:hover { border-color: var(--primary-light); background: rgba(108, 92, 231, 0.15); }
 .science-btn:hover { border-color: var(--secondary); background: rgba(0, 206, 201, 0.15); }
 .mixed-btn:hover { border-color: var(--accent); background: rgba(253, 121, 168, 0.15); }
+.blitz-link-btn { border-color: var(--warning); }
+.blitz-link-btn:hover { border-color: var(--warning); background: rgba(253, 203, 110, 0.15); }
 
 .mode-icon {
   font-size: 2.5rem;
