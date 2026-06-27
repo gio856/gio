@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrainQuest - Math & Science Adventure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Particles background -->
+    <div id="particles"></div>
+
+    <!-- Main Menu -->
+    <div id="menu-screen" class="screen active">
+      <div class="logo-container">
+        <h1 class="logo">BrainQuest</h1>
+        <p class="tagline">Math & Science Adventure</p>
+      </div>
+      <div class="stats-bar">
+        <div class="stat">
+          <span class="stat-icon">&#9733;</span>
+          <span id="total-score">0</span> Points
+        </div>
+        <div class="stat">
+          <span class="stat-icon">&#9889;</span>
+          Level <span id="player-level">1</span>
+        </div>
+        <div class="stat">
+          <span class="stat-icon">&#128293;</span>
+          <span id="best-streak">0</span> Best Streak
+        </div>
+      </div>
+      <div class="mode-select">
+        <button class="mode-btn math-btn" onclick="Game.startMode('math')">
+          <span class="mode-icon">&#128290;</span>
+          <span class="mode-title">Math Challenge</span>
+          <span class="mode-desc">Arithmetic & Word Problems</span>
+        </button>
+        <button class="mode-btn science-btn" onclick="Game.startMode('science')">
+          <span class="mode-icon">&#128300;</span>
+          <span class="mode-title">Science Reading</span>
+          <span class="mode-desc">Passages & Comprehension</span>
+        </button>
+        <button class="mode-btn mixed-btn" onclick="Game.startMode('mixed')">
+          <span class="mode-icon">&#127891;</span>
+          <span class="mode-title">Mixed Quest</span>
+          <span class="mode-desc">Both Subjects Combined</span>
+        </button>
+      </div>
+      <div class="difficulty-select">
+        <span>Difficulty:</span>
+        <button class="diff-btn active" data-diff="easy" onclick="Game.setDifficulty('easy')">Easy</button>
+        <button class="diff-btn" data-diff="medium" onclick="Game.setDifficulty('medium')">Medium</button>
+        <button class="diff-btn" data-diff="hard" onclick="Game.setDifficulty('hard')">Hard</button>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+      <div class="game-header">
+        <button class="back-btn" onclick="Game.goHome()">&#8592; Home</button>
+        <div class="game-stats">
+          <span class="game-stat" id="game-score">Score: 0</span>
+          <span class="game-stat" id="game-question-num">Q: 1/10</span>
+          <span class="game-stat streak-display" id="game-streak">&#128293; 0</span>
+        </div>
+        <div class="timer-bar">
+          <div class="timer-fill" id="timer-fill"></div>
+        </div>
+      </div>
+
+      <!-- Math Question -->
+      <div id="math-container" class="question-container hidden">
+        <div class="question-badge">MATH</div>
+        <div class="question-context" id="math-context"></div>
+        <div class="question-text" id="math-question"></div>
+        <div class="answers-grid" id="math-answers"></div>
+      </div>
+
+      <!-- Science Question -->
+      <div id="science-container" class="question-container hidden">
+        <div class="question-badge science-badge">SCIENCE</div>
+        <div class="reading-passage" id="science-passage"></div>
+        <div class="question-text" id="science-question"></div>
+        <div class="answers-grid" id="science-answers"></div>
+      </div>
+
+      <!-- Feedback overlay -->
+      <div id="feedback" class="feedback hidden">
+        <div class="feedback-icon" id="feedback-icon"></div>
+        <div class="feedback-text" id="feedback-text"></div>
+        <div class="feedback-explanation" id="feedback-explanation"></div>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen" class="screen">
+      <div class="results-card">
+        <h2 class="results-title" id="results-title">Round Complete!</h2>
+        <div class="results-grade" id="results-grade"></div>
+        <div class="results-stats">
+          <div class="result-stat">
+            <span class="result-label">Score</span>
+            <span class="result-value" id="result-score">0</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-label">Correct</span>
+            <span class="result-value" id="result-correct">0/10</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-label">Best Streak</span>
+            <span class="result-value" id="result-streak">0</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-label">Avg Time</span>
+            <span class="result-value" id="result-time">0s</span>
+          </div>
+        </div>
+        <div class="results-review" id="results-review"></div>
+        <div class="results-actions">
+          <button class="action-btn primary" onclick="Game.playAgain()">Play Again</button>
+          <button class="action-btn" onclick="Game.goHome()">Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
