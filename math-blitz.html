@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math Blitz - Speed Challenge</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="math-blitz.css">
+</head>
+<body>
+  <div id="app">
+    <div id="particles"></div>
+
+    <!-- Menu Screen -->
+    <div id="menu-screen" class="screen active">
+      <div class="logo-container">
+        <h1 class="logo">Math Blitz</h1>
+        <p class="tagline">Speed Arithmetic Challenge</p>
+      </div>
+
+      <div class="blitz-menu-card">
+        <h2 class="blitz-section-title">Difficulty</h2>
+        <div class="blitz-option-grid cols-3">
+          <button class="blitz-opt-btn selected" data-diff="easy" onclick="Blitz.setDifficulty('easy')">
+            <span class="opt-label">Easy</span>
+            <span class="opt-desc">Small numbers</span>
+          </button>
+          <button class="blitz-opt-btn" data-diff="medium" onclick="Blitz.setDifficulty('medium')">
+            <span class="opt-label">Medium</span>
+            <span class="opt-desc">Bigger numbers</span>
+          </button>
+          <button class="blitz-opt-btn" data-diff="hard" onclick="Blitz.setDifficulty('hard')">
+            <span class="opt-label">Hard</span>
+            <span class="opt-desc">No mercy</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="blitz-menu-card">
+        <h2 class="blitz-section-title">Operations</h2>
+        <div class="blitz-option-grid cols-4">
+          <button class="blitz-opt-btn selected" data-op="+" onclick="Blitz.toggleOp('+')">+</button>
+          <button class="blitz-opt-btn selected" data-op="-" onclick="Blitz.toggleOp('-')">-</button>
+          <button class="blitz-opt-btn selected" data-op="*" onclick="Blitz.toggleOp('*')">x</button>
+          <button class="blitz-opt-btn" data-op="/" onclick="Blitz.toggleOp('/')">÷</button>
+        </div>
+      </div>
+
+      <div class="blitz-menu-card">
+        <h2 class="blitz-section-title">Time Limit</h2>
+        <div class="blitz-option-grid cols-3">
+          <button class="blitz-opt-btn" data-time="30" onclick="Blitz.setTime(30)">30s</button>
+          <button class="blitz-opt-btn selected" data-time="60" onclick="Blitz.setTime(60)">60s</button>
+          <button class="blitz-opt-btn" data-time="120" onclick="Blitz.setTime(120)">120s</button>
+        </div>
+      </div>
+
+      <button class="blitz-start-btn" onclick="Blitz.start()">Start Game</button>
+
+      <a href="index.html" class="back-link">&larr; Back to BrainQuest</a>
+
+      <div class="blitz-menu-card" id="high-scores-section">
+        <h2 class="blitz-section-title" style="color: var(--warning);">High Scores</h2>
+        <ul class="blitz-score-list" id="menu-scores"></ul>
+        <p id="no-scores" class="blitz-no-scores">No scores yet. Play a game!</p>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+      <div class="blitz-hud">
+        <div class="blitz-hud-item">
+          <div class="blitz-hud-label">Time</div>
+          <div class="blitz-hud-value blitz-timer" id="timer">60</div>
+        </div>
+        <div class="blitz-hud-item">
+          <div class="blitz-hud-label">Score</div>
+          <div class="blitz-hud-value blitz-score" id="score-display">0</div>
+        </div>
+        <div class="blitz-hud-item">
+          <div class="blitz-hud-label">Streak</div>
+          <div class="blitz-hud-value blitz-streak" id="streak-display">0</div>
+        </div>
+      </div>
+
+      <div class="blitz-timer-bar">
+        <div class="blitz-timer-fill" id="timer-bar"></div>
+      </div>
+
+      <div class="blitz-problem-card" id="problem-card">
+        <div class="blitz-problem-text" id="problem-text">12 + 7 = ?</div>
+        <div class="blitz-problem-hint" id="problem-hint">Type your answer and press Enter</div>
+      </div>
+
+      <div class="blitz-answer-row">
+        <input type="number" class="blitz-answer-input" id="answer-input" placeholder="?" autocomplete="off">
+        <button class="blitz-go-btn" onclick="Blitz.submit()">GO</button>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen" class="screen">
+      <div class="results-card">
+        <h2 class="results-title">Game Over!</h2>
+        <div id="high-score-badge" class="blitz-high-score-badge" style="display:none;">New High Score!</div>
+        <div class="blitz-final-score" id="final-score">0</div>
+        <div class="blitz-final-label">points</div>
+        <div class="results-stats">
+          <div class="result-stat">
+            <span class="result-label">Correct</span>
+            <span class="result-value" id="stat-correct">0</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-label">Wrong</span>
+            <span class="result-value" id="stat-wrong">0</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-label">Accuracy</span>
+            <span class="result-value" id="stat-accuracy">0%</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-label">Best Streak</span>
+            <span class="result-value" id="stat-best-streak">0</span>
+          </div>
+        </div>
+        <div class="results-actions">
+          <button class="action-btn" onclick="Blitz.goMenu()">Menu</button>
+          <button class="action-btn primary" onclick="Blitz.start()">Play Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="blitz-combo-popup" id="combo-popup"></div>
+
+  <script src="math-blitz.js"></script>
+</body>
+</html>
